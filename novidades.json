@@ -1,4 +1,12 @@
 {
+  "49": [
+    "GPS do trabalho e GPS normal com o MESMO mapa: semáforos, radares, quebra-molas e faixas de pedestre desenhados em pé na rua (como placas de verdade), também sem internet no Rio.",
+    "Pontos de ônibus em 3D (o abrigo com o teto e a placa) em todos os mapas.",
+    "Ruas sem riscos demais: rua de bairro fica só com o asfalto; a tinta aparece onde existe de verdade.",
+    "Chuva: o aviso fala \"previsão de chuva\" (não mais \"está chovendo\") e só com previsão firme; no mapa a chuva aparece uns segundos e não fica caindo direto.",
+    "A bolinha do Wally só aparece quando você pede (Menu > Mostrar a bolinha do Wally).",
+    "Nova tela \"Sobre e créditos\" (no Menu e na Central do Wally)."
+  ],
   "48": [
     "GPS do trabalho consertado: as ruas voltaram a ter cor de asfalto e NOME, com as faixas pintadas (bordas brancas e a linha amarela do meio).",
     "Botões de Dia / Noite / Automático e 2D / 3D à vista nos dois GPS. O automático agora segue a hora do sol (não fica escuro de dia).",
