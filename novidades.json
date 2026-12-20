@@ -1,4 +1,12 @@
 {
+  "55": [
+    "Novo: o Doutor Wally (Menu > Doutor Wally e no Menu do GPS): exame do app e do celular com nota de saúde de 0 a 100, laudo com a causa provável e remédios que você dá com um toque (com Desfazer).",
+    "Relatar ao dono em 1 toque, com um PRINT da tela (o Doutor olha e diz o que viu) ou uma GRAVAÇÃO da tela de até 30 segundos (o Android pede licença); sem internet ele guarda e manda depois. Avisa quando o seu problema for consertado.",
+    "Doutor de bolso: a nota de saúde (verde, amarela ou vermelha) fica na barra e no relógio, com o botão \"Fazer o exame\". E o \"Comigo também\": diga ao dono que o problema conhecido acontece com você.",
+    "Ferramentas: pacote de socorro (não apaga nada seu), teste da câmera, do microfone, da bússola, do toque da tela e o ensaio do SOS (sem enviar nada).",
+    "Prontuário e prevenção: ele guarda cada exame e avisa antes do problema chegar (espaço acabando, calor, nota caindo).",
+    "Nada pessoal vai junto: sem nome, sem telefone, sem conversas; o lugar só aproximado. Desliga quando quiser."
+  ],
   "54": [
     "Quebra-molas, semáforos e radares agora aparecem também com o carro parado (antes só depois de andar).",
     "Menu > Mapa > Conferir o mapa: o botão \"Conferir agora\" baixa e redesenha na hora."
