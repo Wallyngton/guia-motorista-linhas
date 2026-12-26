@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elogiar o motorista · Guia do Motorista</title>
+<meta name="robots" content="noindex">
+<!-- v57 (Etapa 8): o passageiro lê o QR Code do motorista e deixa um elogio, sem precisar do app.
+     Grava em elogios/<uid do motorista> (Realtime Database); só o motorista lê. Não pede nome
+     completo, telefone nem e-mail. -->
+<style>
+  :root { --fundo: #0E1116; --cartao: #171B22; --borda: #262D37; --texto: #ECEEF1; --fraco: #98A2AE; --ambar: #F5A623; --escuro: #1A1200; --verde: #3DDC97; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--texto); font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: 28px 16px 40px; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  .fraco { color: var(--fraco); font-size: 15px; }
+  .cartao { background: var(--cartao); border: 1px solid var(--borda); border-radius: 16px; padding: 18px; margin-top: 18px; }
+  label { display: block; font-size: 14px; color: var(--fraco); margin: 12px 0 6px; }
+  textarea, input { width: 100%; background: #0B0D11; color: var(--texto); border: 1px solid var(--borda); border-radius: 12px; padding: 12px; font: inherit; }
+  textarea { min-height: 120px; resize: vertical; }
+  button, a.botao { display: block; width: 100%; text-align: center; text-decoration: none; font-weight: 800; border: 0; cursor: pointer;
+           background: var(--ambar); color: var(--escuro); border-radius: 14px; padding: 16px 12px; font-size: 18px; margin-top: 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .chip { background: #0B0D11; border: 1px solid var(--borda); color: var(--texto); border-radius: 20px; padding: 8px 12px; font-size: 14px; cursor: pointer; }
+  .ok { color: var(--verde); font-weight: 700; }
+  .erro { color: #ff8a80; }
+  .marca { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; color: var(--fraco); font-size: 14px; }
+  .marca span { display: inline-block; width: 28px; height: 28px; border-radius: 8px; background: var(--ambar); }
+</style>
+</head>
+<body>
+<main>
+  <div class="marca"><span></span> Guia do Motorista</div>
+  <h1>Elogie o seu motorista</h1>
+  <p class="fraco" id="sobre">O elogio vai direto para o motorista. Ele pode juntar os elogios e mostrar na empresa.</p>
+
+  <div class="cartao" id="formulario">
+    <label>Escolha um ou escreva o seu</label>
+    <div class="chips" id="chips"></div>
+    <label for="texto">Seu elogio</label>
+    <textarea id="texto" maxlength="300" placeholder="Ex.: Dirigiu com muito cuidado e esperou a senhora sentar."></textarea>
+    <label for="nome">Seu primeiro nome (opcional)</label>
+    <input id="nome" maxlength="40" placeholder="Ex.: Ana">
+    <button id="mandar">Mandar o elogio</button>
+    <p class="fraco" id="situacao"></p>
+  </div>
+
+  <div class="cartao" id="obrigado" hidden>
+    <p class="ok">Obrigado! O seu elogio chegou ao motorista. 💛</p>
+    <p class="fraco">Quer saber onde está o seu ônibus agora? O mesmo app mostra no mapa, de graça.</p>
+    <a class="botao" href="baixar.html">Baixar o Guia do Motorista</a>
+  </div>
+</main>
+<script>
+(function () {
+  var BANCO = 'https://guia-do-motorista-default-rtdb.firebaseio.com';
+  var q = new URLSearchParams(location.search);
+  var m = (q.get('m') || '').trim();
+  var linha = (q.get('l') || '').trim().slice(0, 12);
+  var situacao = document.getElementById('situacao');
+  var prontos = ['Dirigiu com muito cuidado', 'Muito educado', 'Esperou eu sentar', 'Ajudou um passageiro', 'Pontual', 'Ônibus limpo'];
+  var chips = document.getElementById('chips');
+  var texto = document.getElementById('texto');
+  prontos.forEach(function (p) {
+    var b = document.createElement('button');
+    b.className = 'chip'; b.type = 'button'; b.textContent = p;
+    b.onclick = function () { texto.value = texto.value ? texto.value + '. ' + p : p; };
+    chips.appendChild(b);
+  });
+  if (!/^[A-Za-z0-9]{20,40}$/.test(m)) {
+    document.getElementById('formulario').hidden = true;
+    document.getElementById('sobre').textContent = 'Este QR Code não é de um motorista do app. Peça ao motorista para mostrar o QR dele de novo.';
+    return;
+  }
+  if (linha) document.getElementById('sobre').textContent += ' Linha ' + linha + '.';
+  document.getElementById('mandar').onclick = function () {
+    var t = texto.value.trim();
+    var nome = document.getElementById('nome').value.trim().slice(0, 40);
+    if (!t) { situacao.className = 'erro'; situacao.textContent = 'Escreva o elogio.'; return; }
+    if (t.length > 300) t = t.slice(0, 300);
+    this.disabled = true;
+    situacao.className = 'fraco'; situacao.textContent = 'Mandando...';
+    var corpo = { texto: t, t: { '.sv': 'timestamp' } };
+    if (nome) corpo.nome = nome;
+    if (linha) corpo.linha = linha;
+    var botao = this;
+    fetch(BANCO + '/elogios/' + encodeURIComponent(m) + '.json', { method: 'POST', body: JSON.stringify(corpo) })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        document.getElementById('formulario').hidden = true;
+        document.getElementById('obrigado').hidden = false;
+      })
+      .catch(function () {
+        botao.disabled = false;
+        situacao.className = 'erro';
+        situacao.textContent = 'Não deu para mandar agora. Confira a internet e tente de novo.';
+      });
+  };
+})();
+</script>
+</body>
+</html>
