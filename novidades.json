@@ -1,4 +1,10 @@
 {
+  "60": [
+    "Vamos para onde?: agora ele acha ônibus para qualquer lugar do Rio. Quando não tem ponto na porta do destino, ele te leva no ônibus até o mais perto e diz quanto falta a pé.",
+    "Quando mesmo assim não dá, o app explica o motivo com os metros certos, em vez de só dizer \"não achei\".",
+    "Mapa: o botão Dia / Noite agora manda de verdade, nos dois mapas (2D e 3D). O modo de economia só escurece no Automático.",
+    "Medicina natural: os estudos não travam mais. Ele estuda mesmo com o Wally desligado."
+  ],
   "59": [
     "Pergunte ao Wally sobre qualquer doença ou remédio: ele diz o tratamento, os remédios naturais e os de farmácia, quais precisam de receita e o que não misturar. O principal funciona sem internet.",
     "Sinal de urgência (dor no peito, AVC, falta de ar): ele manda ligar 192 na hora.",
